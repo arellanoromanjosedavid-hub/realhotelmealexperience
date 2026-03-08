@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --dark: #1a1208;
+    --gold: #c9933a;
+    --red: #b03a2e;
+    --green: #2e7d32;
+    --shadow: rgba(26,18,8,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--dark);
+    padding: 48px 24px 36px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  header p {
+    color: #c8b89a;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .reviews {
+    max-width: 860px;
+    margin: 48px auto;
+    padding: 0 24px;
+    display: grid;
+    gap: 32px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 2px;
+    padding: 32px 36px;
+    box-shadow: 0 4px 24px var(--shadow);
+    border-left: 4px solid var(--gold);
+    position: relative;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .card:nth-child(2) { animation-delay: 0.15s; border-left-color: var(--red); }
+  .card:nth-child(3) { animation-delay: 0.3s; border-left-color: var(--green); }
+  .card:nth-child(4) { animation-delay: 0.45s; border-left-color: #7b5ea7; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .reviewer {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .stars.bad { color: var(--red); }
+  .stars.mid { color: #e0a020; }
+
+  .review-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #2a1f0f;
+  }
+
+  u.adj { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  u.noun { text-decoration-color: #1565c0; text-decoration-thickness: 2px; }
+  u.adv { text-decoration-color: var(--green); text-decoration-thickness: 2px; }
+
+  .vocab-key {
+    max-width: 860px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+  }
+
+  .vocab-key h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  .key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .key-section h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .key-section.adj h3 { color: var(--red); }
+  .key-section.noun h3 { color: #1565c0; }
+  .key-section.adv h3 { color: var(--green); }
+
+  .key-section ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .key-section ul li {
+    font-size: 0.9rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 400;
+  }
+
+  .key-section.adj ul li { background: #fdecea; color: var(--red); }
+  .key-section.noun ul li { background: #e3f0fd; color: #1565c0; }
+  .key-section.adv ul li { background: #e8f5e9; color: var(--green); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>La Bella Tavola</h1>
+  <p>Customer Reviews</p>
+</header>
+
+<div class="reviews">
+
+  <div class="card">
+    <div class="card-top">
+      <span class="reviewer">Sophie M.</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="review-text">
+      We had such a wonderful <u class="noun">meal</u> last Saturday. The <u class="noun">waiter</u> was so <u class="adj">polite</u> and brought our <u class="noun">order</u> very <u class="adv">quickly</u>. Every <u class="noun">dish</u> was incredibly <u class="adj">fresh</u> and <u class="adj">tasty</u>. The <u class="noun">portion</u> was generous and the <u class="noun">menu</u> had something for everyone. We will definitely come back — it was such a <u class="adj">lovely</u> evening!
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="reviewer">James K.</span>
+      <span class="stars bad">★★☆☆☆</span>
+    </div>
+    <p class="review-text">
+      Honestly, the <u class="noun">kitchen</u> was too <u class="adj">slow</u>. We waited at our <u class="noun">table</u> for almost an hour. When the <u class="noun">dish</u> finally arrived, it was too <u class="adj">cold</u> to enjoy. The <u class="noun">waiter</u> spoke so <u class="adv">rudely</u> when we asked about our <u class="noun">order</u>. The <u class="noun">bill</u> was also very <u class="adj">expensive</u> for what we got. Such a disappointing experience.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="reviewer">Lucia F.</span>
+      <span class="stars mid">★★★☆☆</span>
+    </div>
+    <p class="review-text">
+      The restaurant was very <u class="adj">crowded</u> and the <u class="noun">seat</u> near the window was too <u class="adj">loud</u> — people at the next <u class="noun">table</u> were talking so <u class="adv">loudly</u> it was hard to relax. The <u class="noun">meal</u> itself was quite <u class="adj">tasty</u> but the <u class="noun">portion</u> was very <u class="adj">tiny</u>. We left a small <u class="noun">tip</u> but I'm not sure we'll return.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="reviewer">Tom R.</span>
+      <span class="stars">★★★★☆</span>
+    </div>
+    <p class="review-text">
+      Such a <u class="adj">fresh</u> and exciting <u class="noun">menu</u>! The chef prepared each <u class="noun">dish</u> so <u class="adv">carefully</u> — you could really taste the quality. The pasta was very <u class="adj">hot</u> and perfectly <u class="adj">spicy</u>. Our <u class="noun">waiter</u> explained the <u class="noun">menu</u> very <u class="adv">politely</u> and helped us choose. The <u class="noun">bill</u> came with a small <u class="noun">queue</u> at the end but overall a great visit!
+    </p>
+  </div>
+
+</div>
+
+<div class="vocab-key">
+  <h2>Vocabulary in this text</h2>
+  <div class="key-grid">
+    <div class="key-section adj">
+      <h3>Adjectives</h3>
+      <ul>
+        <li>tasty</li><li>spicy</li><li>cold</li><li>hot</li><li>fresh</li>
+        <li>greasy</li><li>expensive</li><li>tiny</li><li>loud</li><li>rude</li>
+        <li>slow</li><li>crowded</li>
+      </ul>
+    </div>
+    <div class="key-section noun">
+      <h3>Nouns</h3>
+      <ul>
+        <li>meal</li><li>dish</li><li>portion</li><li>bill</li><li>waiter</li>
+        <li>table</li><li>menu</li><li>tip</li><li>queue</li><li>order</li>
+        <li>kitchen</li><li>seat</li>
+      </ul>
+    </div>
+    <div class="key-section adv">
+      <h3>Adverbs</h3>
+      <ul>
+        <li>slowly</li><li>quickly</li><li>rudely</li><li>politely</li>
+        <li>carefully</li><li>loudly</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
